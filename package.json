@@ -1,0 +1,42 @@
+{
+  "name": "normaals-uuid",
+  "version": "1.0.0",
+  "description": "Generate human-readable IDs in Latvian with cryptographic randomness and configurable uniqueness",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/generator.test.js"
+  },
+  "keywords": [
+    "uuid",
+    "latvian",
+    "human-readable",
+    "identifier",
+    "id-generator",
+    "latvian-language",
+    "unique-id",
+    "readable-uuid",
+    "uuid-alternative",
+    "memorable-id",
+    "lobby-id",
+    "url-friendly"
+  ],
+  "author": "Martins Timma <marti.timma@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MTimma/normaals-uuid"
+  },
+  "bugs": {
+    "url": "https://github.com/MTimma/normaals-uuid/issues"
+  },
+  "homepage": "https://github.com/MTimma/normaals-uuid#readme",
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ]
+}

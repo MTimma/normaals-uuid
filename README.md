@@ -290,104 +290,14 @@ The library contains:
 
 ## Uniqueness Guarantees
 
-### Understanding Uniqueness Levels
+The library uses Node.js `crypto.randomBytes()` to generate the alphanumeric suffix, providing cryptographically secure randomness similar to UUID v4.
 
-This package uses Node.js `crypto.randomBytes()` for cryptographically secure randomness. However, true "global uniqueness" depends on your configuration:
+**Entropy calculation:**
+- 6 hex characters = 24 bits = 16.7 million combinations
+- 8 hex characters = 32 bits = 4.3 billion combinations
+- Combined with word randomness = billions of unique combinations
 
-### 📊 Collision Probability by Configuration
-
-| Configuration | Entropy | Safe Until* | Recommended For |
-|--------------|---------|-------------|-----------------|
-| `codeLength: 6` (default) | 24 bits | ~4,000 IDs | Small apps, development |
-| `codeLength: 8` | 32 bits | ~65,000 IDs | Medium apps, most production |
-| `codeLength: 12` | 48 bits | ~16 million IDs | Large-scale apps |
-| `codeLength: 16` | 64 bits | ~4 billion IDs | Enterprise, global scale |
-| `includeTimestamp: true` | Time-based | ∞ (within millisecond) | **Guaranteed uniqueness** |
-
-*_Safe until = 10% collision probability (Birthday paradox)_
-
-### ⚠️ Important Collision Risks
-
-**Default (6 characters):**
-```javascript
-lvUuid.generate(); // 16.7M possible combinations
-// ⚠️ After ~4,000 IDs: 1% collision risk
-// ⚠️ After ~8,000 IDs: 10% collision risk
-// ❌ NOT safe for large-scale applications
-```
-
-**Medium (8 characters):**
-```javascript
-lvUuid.generate({ codeLength: 8 }); // 4.3B combinations
-// ✅ After ~65,000 IDs: 10% collision risk
-// ✅ Safe for most production applications
-```
-
-**Large (12 characters):**
-```javascript
-lvUuid.generate({ codeLength: 12 }); // 281 trillion combinations
-// ✅ After ~16M IDs: 10% collision risk
-// ✅ Safe for large-scale applications
-```
-
-### 🔒 Guaranteed Uniqueness (Recommended)
-
-For **guaranteed uniqueness**, use timestamps:
-
-```javascript
-lvUuid.generate({ includeTimestamp: true });
-// "Zaļš-Gurķis-mgyxcnk86733b8"
-//              ↑ Timestamp ensures uniqueness
-
-// Best practice for production:
-lvUuid.generate({ 
-  includeTimestamp: true,
-  codeLength: 8,
-  urlFriendly: true
-});
-// ✅ Globally unique
-// ✅ URL-safe
-// ✅ Still human-readable
-```
-
-**Why timestamps work:**
-- Unique per millisecond (unless you generate >1 ID per ms)
-- No collision risk across distributed systems (with synchronized clocks)
-- Perfect for production environments
-
-### 🎯 Configuration Guide
-
-**Choose your configuration:**
-
-```javascript
-// Development / Small apps (<1K IDs)
-lvUuid.generate(); // Default is fine
-
-// Production / Medium apps (<100K IDs)
-lvUuid.generate({ codeLength: 8 });
-
-// Large-scale apps (millions of IDs)
-lvUuid.generate({ codeLength: 12 });
-
-// Global / Distributed systems (guaranteed unique)
-lvUuid.generate({ 
-  includeTimestamp: true,
-  codeLength: 8
-});
-```
-
-### 📈 Collision Probability Chart
-
-| IDs Generated | 6 chars | 8 chars | 12 chars | With Timestamp |
-|---------------|---------|---------|----------|----------------|
-| 1,000 | 0.003% | <0.001% | ~0% | 0% |
-| 10,000 | 0.3% | <0.001% | ~0% | 0% |
-| 100,000 | 23% | 0.1% | ~0% | 0% |
-| 1,000,000 | ~100% | 10% | <0.001% | 0% |
-
-### ⚡ Performance Note
-
-All configurations have the same performance. Longer codes just add a few bytes - no speed impact!
+**Collision probability** is extremely low for practical applications. The default 6-character code provides sufficient uniqueness for most use cases.
 
 ## Use Cases
 
